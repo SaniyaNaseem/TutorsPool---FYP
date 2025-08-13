@@ -1,3 +1,6 @@
+import { useState, useEffect } from "react";
+import { ArrowUp } from "lucide-react";
+
 import Navbar from "@/components/Navbar";
 import EnhancedHeroSection from "@/components/enhanced/EnhancedHeroSection";
 import EnhancedWhyChooseUs from "@/components/enhanced/EnhancedWhyChooseUs";
@@ -9,19 +12,59 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 const EnhancedIndex = () => {
+  const [showButton, setShowButton] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowButton(window.scrollY > 100);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    //console
-    <div className="min-h-screen">
-      <Navbar />
-      <EnhancedHeroSection />
-      <EnhancedWhyChooseUs />
-      <EnhancedPopularSubjects />
-      <TopTutors />
-      <EnhancedTestimonials />
-      <EnhancedCallToAction />
-      <ContactSection />
-      <Footer />
-    </div>
+    <>
+      {/* Hide scrollbar globally */}
+      <style>
+        {`
+          /* Chrome, Safari, Edge */
+          ::-webkit-scrollbar {
+            display: none;
+          }
+          /* Firefox */
+          html {
+            scrollbar-width: none;
+          }
+        `}
+      </style>
+
+      <div className="min-h-screen relative">
+        <Navbar />
+        <EnhancedHeroSection />
+        <EnhancedWhyChooseUs />
+        <EnhancedPopularSubjects />
+        <TopTutors />
+        <EnhancedTestimonials />
+        <EnhancedCallToAction />
+        <ContactSection />
+        <Footer />
+
+        {showButton && (
+          <button
+            onClick={scrollToTop}
+            className="fixed bottom-6 right-6 z-50 bg-blue-600 text-white p-3 rounded-full shadow-lg transition-all duration-300 ease-out
+               hover:bg-blue-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[0_8px_20px_rgba(59,130,246,0.5)]"
+          >
+            <ArrowUp className="h-5 w-5" />
+          </button>
+        )}
+      </div>
+    </>
   );
 };
 
